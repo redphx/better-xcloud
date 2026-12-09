@@ -514,6 +514,27 @@ BxLogger.info('patchRemotePlayMkb', ${configsVar});
 
     },
 
+    // Toggle native MKB in Remote Play when the console switches to a different title
+    remotePlayNativeMkb(str: string) {
+        const match = str.match(/async handleRemotePlayTitleInputConfig\((\w+)\)\{/);
+        if (!match) {
+            return false;
+        }
+
+        const configVar = match[1];
+        str = str.replace(match[0], match[0] + `window.BX_EXPOSED.handleRemotePlayInputConfig(this.gameStream, ${configVar});`);
+
+        // Called when the title is closed or its input configs are unavailable
+        const text = 'resetRemotePlayTak(){';
+        if (str.includes(text)) {
+            str = str.replace(text, text + 'window.BX_EXPOSED.handleRemotePlayInputConfig(this.gameStream, null);');
+        } else {
+            BxLogger.warning(LOG_TAG, 'remotePlayNativeMkb: resetRemotePlayTak() not found');
+        }
+
+        return str;
+    },
+
     patchAudioMediaStream(str: string) {
         let text = '.srcObject=this.audioMediaStream,';
         if (!str.includes(text)) {
@@ -1473,6 +1494,7 @@ let STREAM_PAGE_PATCH_ORDERS = PatcherUtils.filterPatches([
     ...(!getGlobalPref(GlobalPref.BLOCK_FEATURES).includes(BlockFeature.REMOTE_PLAY) ? [
         'remotePlayPostStreamRedirectUrl',
         'patchRemotePlayMkb',
+        getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB) && 'remotePlayNativeMkb',
     ] : []) as PatchArray,
 
     // Native MKB

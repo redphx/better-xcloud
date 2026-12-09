@@ -295,6 +295,7 @@ const Texts = {
     "region": "Region",
     "reload-page": "Reload page",
     "remote-play": "Remote Play",
+    "remote-play-native-mkb": "Native Mouse & Keyboard in Remote Play",
     "rename": "Rename",
     "renderer": "Renderer",
     "renderer-configuration": "Renderer configuration",

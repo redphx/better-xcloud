@@ -20,6 +20,12 @@ if (nativeMkbMode !== NativeMkbMode.DEFAULT) {
     FeatureGates.EnableMouseAndKeyboard = nativeMkbMode === NativeMkbMode.ON;
 }
 
+// Required by the MouseAndKeyboardManager to enable native MKB in Remote Play.
+// Native MKB for xCloud games is still controlled by NATIVE_MKB_MODE.
+if (getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB)) {
+    FeatureGates.EnableMouseAndKeyboard = true;
+}
+
 // Disable chat feature
 const blockFeatures = getGlobalPref(GlobalPref.BLOCK_FEATURES);
 if (blockFeatures.includes(BlockFeature.CHAT)) {

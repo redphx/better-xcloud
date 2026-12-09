@@ -60,7 +60,7 @@ export class ShortcutHandler {
                 break;
 
             case ShortcutAction.MKB_TOGGLE:
-                if (STATES.currentStream.titleInfo?.details.hasMkbSupport) {
+                if (STATES.currentStream.titleInfo?.details.hasMkbSupport || STATES.currentStream.remotePlayNativeMkb) {
                     NativeMkbHandler.getInstance()?.toggle();
                 } else {
                     EmulatedMkbHandler.getInstance()?.toggle();

@@ -32,6 +32,7 @@ type BxStates = {
         titleInfo: XcloudTitleInfo;
         xboxTitleId: number | null;
         gameSpecificSettings: boolean;
+        remotePlayNativeMkb: boolean;
 
         streamPlayerManager: StreamPlayerManager | null;
 

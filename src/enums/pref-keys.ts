@@ -82,6 +82,7 @@ export const enum GlobalPref {
 
     REMOTE_PLAY_STREAM_RESOLUTION = 'xhome.video.resolution',
     REMOTE_PLAY_PREFER_IPV6 = 'xhome.ipv6.prefer',
+    REMOTE_PLAY_NATIVE_MKB = 'xhome.nativeMkb.enabled',
 
     GAME_FORTNITE_FORCE_CONSOLE = 'game.fortnite.forceConsole',
 }
@@ -102,6 +103,7 @@ export type GlobalPrefTypeMap = {
     [GlobalPref.NATIVE_MKB_MODE]: NativeMkbMode;
     [GlobalPref.REMOTE_PLAY_STREAM_RESOLUTION]: StreamResolution;
     [GlobalPref.REMOTE_PLAY_PREFER_IPV6]: boolean;
+    [GlobalPref.REMOTE_PLAY_NATIVE_MKB]: boolean;
     [GlobalPref.SCREENSHOT_APPLY_FILTERS]: boolean;
     [GlobalPref.SERVER_BYPASS_RESTRICTION]: string;
     [GlobalPref.SERVER_PREFER_IPV6]: boolean;
@@ -238,6 +240,7 @@ export const ALL_PREFS: {
         GlobalPref.NATIVE_MKB_MODE,
         GlobalPref.REMOTE_PLAY_STREAM_RESOLUTION,
         GlobalPref.REMOTE_PLAY_PREFER_IPV6,
+        GlobalPref.REMOTE_PLAY_NATIVE_MKB,
         GlobalPref.SCREENSHOT_APPLY_FILTERS,
         GlobalPref.SERVER_BYPASS_RESTRICTION,
         GlobalPref.SERVER_PREFER_IPV6,

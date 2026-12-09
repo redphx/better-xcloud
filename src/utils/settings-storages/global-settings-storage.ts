@@ -544,6 +544,14 @@ export class GlobalSettingsStorage extends BaseSettingsStorage<GlobalPref> {
             default: false,
         },
 
+        [GlobalPref.REMOTE_PLAY_NATIVE_MKB]: {
+            requiredVariants: 'full',
+            label: t('remote-play-native-mkb'),
+            default: false,
+            unsupported: !!AppInterface || UserAgent.isMobile(),
+            note: '⚠️ ' + t('experimental'),
+        },
+
         [GlobalPref.GAME_FORTNITE_FORCE_CONSOLE]: {
             requiredVariants: 'full',
             label: '🎮 ' + t('fortnite-force-console-version'),

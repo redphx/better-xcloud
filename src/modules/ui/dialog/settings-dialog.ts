@@ -237,6 +237,7 @@ export class SettingsDialog extends NavigationDialog {
 
             GlobalPref.MKB_ENABLED,
             GlobalPref.MKB_HIDE_IDLE_CURSOR,
+            GlobalPref.REMOTE_PLAY_NATIVE_MKB,
         ],
 
         // Unsupported

@@ -197,6 +197,7 @@ export class EmulatedMkbHandler extends MkbHandler {
     }
 
     isEnabled = () => this.enabled;
+    isInitialized = () => this.initialized;
 
     private patchedGetGamepads = () => {
         const gamepads = (this.nativeGetGamepads() || []) as any;
@@ -644,7 +645,7 @@ export class EmulatedMkbHandler extends MkbHandler {
                 if (STATES.currentStream.titleInfo?.details.hasMkbSupport) {
                     // Enable native MKB in Android app
                     NativeMkbHandler.getInstance()?.init();
-                } else {
+                } else if (!STATES.currentStream.remotePlayNativeMkb) {
                     EmulatedMkbHandler.getInstance()?.init();
                 }
             });
