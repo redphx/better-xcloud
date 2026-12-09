@@ -500,9 +500,13 @@ BxLogger.info('patchXcloudTitleInfo', ${titleInfoVar});
 
         const configsVar = params.split(',')[1];
 
+        // Native MKB in Remote Play needs the client to create its MouseManager when connecting,
+        // it's toggled for each title later by RemotePlayNativeMkb
+        const enableMouseInput = getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB);
+
         const newCode = `
 Object.assign(${configsVar}.inputConfiguration, {
-    enableMouseInput: false,
+    enableMouseInput: ${enableMouseInput},
     enableKeyboardInput: false,
     enableAbsoluteMouse: false,
 });

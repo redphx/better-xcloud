@@ -10,6 +10,7 @@ import { UserAgent } from "@utils/user-agent";
 import { BxLogger } from "@utils/bx-logger";
 import { PointerClient } from "./pointer-client";
 import { NativeMkbHandler } from "./native-mkb-handler";
+import { RemotePlayNativeMkb } from "./remote-play-native-mkb";
 import { MkbHandler, MouseDataProvider } from "./base-mkb-handler";
 import { GlobalPref, StreamPref } from "@/enums/pref-keys";
 import { getGlobalPref, getStreamPref } from "@/utils/pref-utils";
@@ -648,6 +649,8 @@ export class EmulatedMkbHandler extends MkbHandler {
                 } else if (!STATES.currentStream.remotePlayNativeMkb) {
                     EmulatedMkbHandler.getInstance()?.init();
                 }
+
+                RemotePlayNativeMkb.syncMouseManager();
             });
 
             if (EmulatedMkbHandler.isAllowed()) {

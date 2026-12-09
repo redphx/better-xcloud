@@ -59,6 +59,28 @@ export class RemotePlayNativeMkb {
         }
     }
 
+    /*
+     * The client only creates its MouseManager when the stream starts with "enableMouseInput" on
+     * (see patchRemotePlayMkb), and it sends mouse input whenever the pointer is locked,
+     * so its listeners must be detached while native MKB is inactive (e.g. while emulating MKB).
+     */
+    static syncMouseManager() {
+        if (!RemotePlayNativeMkb.isEnabled()) {
+            return;
+        }
+
+        const mouseManager = window.BX_EXPOSED.streamSession?.stream?.inputManager?.mouseManager;
+        if (!mouseManager) {
+            return;
+        }
+
+        if (STATES.currentStream.remotePlayNativeMkb) {
+            mouseManager.start();
+        } else {
+            mouseManager.stop();
+        }
+    }
+
     private static async updateGameStream(gameStream: any, enable: boolean) {
         const manager = gameStream?.mouseAndKeyboardManager;
         if (manager) {
@@ -82,10 +104,12 @@ export class RemotePlayNativeMkb {
 
         const currentStream = STATES.currentStream;
         if (!enable && !currentStream.remotePlayNativeMkb) {
+            RemotePlayNativeMkb.syncMouseManager();
             return;
         }
 
         currentStream.remotePlayNativeMkb = enable;
+        RemotePlayNativeMkb.syncMouseManager();
 
         try {
             // Avoid double inputs: never run native & emulated MKB at the same time
