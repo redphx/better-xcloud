@@ -1,6 +1,6 @@
 import { GlobalPref } from "@/enums/pref-keys";
 import { BX_FLAGS } from "./bx-flags";
-import { BlockFeature, NativeMkbMode } from "@/enums/pref-values";
+import { BlockFeature, NativeMkbMode, RemotePlayNativeMkbMode } from "@/enums/pref-values";
 import { getGlobalPref } from "./pref-utils";
 
 export let FeatureGates: { [key: string]: boolean } = {
@@ -22,7 +22,7 @@ if (nativeMkbMode !== NativeMkbMode.DEFAULT) {
 
 // Required by the MouseAndKeyboardManager to enable native MKB in Remote Play.
 // Native MKB for xCloud games is still controlled by NATIVE_MKB_MODE.
-if (getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB)) {
+if (getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB_MODE) !== RemotePlayNativeMkbMode.OFF) {
     FeatureGates.EnableMouseAndKeyboard = true;
 }
 

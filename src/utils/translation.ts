@@ -367,6 +367,7 @@ const Texts = {
     "suggest-settings": "Suggest settings",
     "suggest-settings-link": "Suggest recommended settings for this device",
     "support-better-xcloud": "Support Better xCloud",
+    "supported-games": "Supported games",
     "swap-buttons": "Swap buttons",
     "take-screenshot": "Take screenshot",
     "target-resolution": "Target resolution",

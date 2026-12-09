@@ -72,6 +72,12 @@ export const enum NativeMkbMode {
     OFF = 'off',
 }
 
+export const enum RemotePlayNativeMkbMode {
+    OFF = 'off',
+    SUPPORTED_GAMES = 'supported',
+    ALL_GAMES = 'all',
+}
+
 export const enum StreamStat {
     PING = 'ping',
     JITTER = 'jit',

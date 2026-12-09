@@ -16,7 +16,7 @@ import codeCreatePortal from "./patches/create-portal.js" with { type: "text" };
 import { GlobalPref, StorageKey } from "@/enums/pref-keys.js";
 import { getGlobalPref } from "@/utils/pref-utils.js";
 import { GamePassCloudGallery } from "@/enums/game-pass-gallery";
-import { BlockFeature, NativeMkbMode, TouchControllerMode, UiLayout, UiSection } from "@/enums/pref-values";
+import { BlockFeature, NativeMkbMode, RemotePlayNativeMkbMode, TouchControllerMode, UiLayout, UiSection } from "@/enums/pref-values";
 import { PatcherUtils } from "./patcher-utils.js";
 
 export type PatchName = keyof typeof PATCHES;
@@ -502,7 +502,7 @@ BxLogger.info('patchXcloudTitleInfo', ${titleInfoVar});
 
         // Native MKB in Remote Play needs the client to create its MouseManager when connecting,
         // it's toggled for each title later by RemotePlayNativeMkb
-        const enableMouseInput = getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB);
+        const enableMouseInput = getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB_MODE) !== RemotePlayNativeMkbMode.OFF;
 
         const newCode = `
 Object.assign(${configsVar}.inputConfiguration, {
@@ -1498,7 +1498,7 @@ let STREAM_PAGE_PATCH_ORDERS = PatcherUtils.filterPatches([
     ...(!getGlobalPref(GlobalPref.BLOCK_FEATURES).includes(BlockFeature.REMOTE_PLAY) ? [
         'remotePlayPostStreamRedirectUrl',
         'patchRemotePlayMkb',
-        getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB) && 'remotePlayNativeMkb',
+        getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB_MODE) !== RemotePlayNativeMkbMode.OFF && 'remotePlayNativeMkb',
     ] : []) as PatchArray,
 
     // Native MKB

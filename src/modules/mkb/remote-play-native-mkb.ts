@@ -1,4 +1,5 @@
 import { GlobalPref } from "@/enums/pref-keys";
+import { RemotePlayNativeMkbMode } from "@/enums/pref-values";
 import { BX_FLAGS } from "@/utils/bx-flags";
 import { BxLogger } from "@/utils/bx-logger";
 import { STATES } from "@/utils/global";
@@ -27,11 +28,16 @@ export class RemotePlayNativeMkb {
     private static readonly LOG_TAG = 'RemotePlayNativeMkb';
 
     static isEnabled() {
-        // Always false on unsupported devices (see the setting's definition)
-        return getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB);
+        // Always OFF on unsupported devices (see the setting's definition)
+        return getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB_MODE) !== RemotePlayNativeMkbMode.OFF;
     }
 
     private static hasMkbSupport(config: RemotePlayInputConfig | null | undefined): boolean {
+        // Some games support MKB on console without declaring it in their input configs (e.g. Overwatch 2)
+        if (getGlobalPref(GlobalPref.REMOTE_PLAY_NATIVE_MKB_MODE) === RemotePlayNativeMkbMode.ALL_GAMES) {
+            return true;
+        }
+
         if (!config) {
             return false;
         }
@@ -103,7 +109,8 @@ export class RemotePlayNativeMkb {
         BxLogger.info(RemotePlayNativeMkb.LOG_TAG, 'handleInputConfig', enable, config);
 
         const currentStream = STATES.currentStream;
-        if (!enable && !currentStream.remotePlayNativeMkb) {
+        // Called frequently (e.g. on every title change), only update when the state changes
+        if (enable === !!currentStream.remotePlayNativeMkb) {
             RemotePlayNativeMkb.syncMouseManager();
             return;
         }

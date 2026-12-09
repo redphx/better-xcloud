@@ -8,7 +8,7 @@ import { CE } from "../html";
 import { t, SUPPORTED_LANGUAGES } from "../translation";
 import { UserAgent } from "../user-agent";
 import { BaseSettingsStorage } from "./base-settings-storage";
-import { CodecProfile, StreamResolution, TouchControllerMode, TouchControllerStyleStandard, TouchControllerStyleCustom, GameBarPosition, NativeMkbMode, UiLayout, UiSection, BlockFeature, UiTheme } from "@/enums/pref-values";
+import { CodecProfile, StreamResolution, TouchControllerMode, TouchControllerStyleStandard, TouchControllerStyleCustom, GameBarPosition, NativeMkbMode, UiLayout, UiSection, BlockFeature, UiTheme, RemotePlayNativeMkbMode } from "@/enums/pref-values";
 import { GhPagesUtils } from "../gh-pages";
 import { BxEventBus } from "../bx-event-bus";
 
@@ -544,11 +544,17 @@ export class GlobalSettingsStorage extends BaseSettingsStorage<GlobalPref> {
             default: false,
         },
 
-        [GlobalPref.REMOTE_PLAY_NATIVE_MKB]: {
+        [GlobalPref.REMOTE_PLAY_NATIVE_MKB_MODE]: {
             requiredVariants: 'full',
             label: t('remote-play-native-mkb'),
-            default: false,
+            default: RemotePlayNativeMkbMode.OFF,
+            options: {
+                [RemotePlayNativeMkbMode.OFF]: t('off'),
+                [RemotePlayNativeMkbMode.SUPPORTED_GAMES]: t('supported-games'),
+                [RemotePlayNativeMkbMode.ALL_GAMES]: t('all-games'),
+            },
             unsupported: !!AppInterface || UserAgent.isMobile(),
+            unsupportedValue: RemotePlayNativeMkbMode.OFF,
             note: '⚠️ ' + t('experimental'),
         },
 
