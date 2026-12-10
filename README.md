@@ -16,6 +16,7 @@
 > Fake websites:
 >   - betterxcloud.com
 >   - betterxcloud.net
+>   - betterxcloud.org
 
 > [!IMPORTANT]  
 > I only accept pull requests for:
