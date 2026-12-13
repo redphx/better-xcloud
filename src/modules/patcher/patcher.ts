@@ -1651,7 +1651,7 @@ export class PatcherCache {
         BxLogger.info(LOG_TAG, 'Cache', this.CACHE);
 
         const pathName = window.location.pathname;
-        if (pathName.includes('/play/consoles/launch/')) {
+        if (pathName.includes('/play/consoles/launch/') || pathName.includes('/remoteplay/')) {
             Patcher.patchPage('remote-play-stream');
         } else if (pathName.includes('/play/launch/')) {
             Patcher.patchPage('stream');

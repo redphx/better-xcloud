@@ -150,7 +150,7 @@ if (isFullVersion() && BX_FLAGS.SafariWorkaround && document.readyState !== 'loa
 }
 
 // Make sure it only run on /play
-if (!window.location.pathname.match(/^\/[a-zA-Z]{2}-[a-zA-Z]{2}\/play/)) {
+if (!window.location.pathname.match(/^\/([a-zA-Z]{2}-[a-zA-Z]{2}\/)?(play|remoteplay)/)) {
     throw new Error('[Better xCloud] Not xCloud page');
 }
 
