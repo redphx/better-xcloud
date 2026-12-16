@@ -1,6 +1,6 @@
 {
   "name": "Grand Theft Auto VI",
-  "default_layout": "custom",
+  "default_layout": "default",
   "layouts": [
     "gta-vi"
   ]
