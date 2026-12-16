@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "layouts": {
-    "custom": {
-      "name": "Custom",
+    "default": {
+      "name": "Default",
       "author": "Kode-Z",
       "content": {
         "left": {
@@ -16,6 +16,11 @@
             }
           ],
           "outer": [
+            {
+              "type": "button",
+              "action": "leftThumb"
+            },
+            null,
             null,
             null,
             [
@@ -23,8 +28,6 @@
                 "type": "directionalPad"
               }
             ],
-            null,
-            null,
             {
               "type": "joystick",
               "axis": {
@@ -100,8 +103,34 @@
           "outer": [
             [
               {
-                "type": "button",
-                "action": "rightBumper"
+                "type": "joystick",
+                "axis": {
+                  "input": "axisXY",
+                  "output": "rightJoystick",
+                  "deadzone": {
+                    "threshold": 0,
+                    "radial": true
+                  }
+                },
+                "action": "rightBumper",
+                "styles": {
+                  "default": {
+                    "knob": {
+                      "faceImage": {
+                        "type": "icon",
+                        "value": "rightBumper"
+                      },
+                      "background": {
+                        "type": "color",
+                        "value": "#ffffff",
+                        "opacity": 0.1
+                      },
+                      "stroke": {
+                        "opacity": 0.1
+                      }
+                    }
+                  }
+                }
               },
               {
                 "type": "button",
@@ -116,60 +145,89 @@
                 }
               },
               {
-                "type": "touchpad",
+                "type": "joystick",
                 "axis": {
                   "input": "axisXY",
                   "output": "rightJoystick",
                   "deadzone": {
-                    "threshold": 0.20
+                    "threshold": 0,
+                    "radial": true
                   }
                 },
-                "renderAsButton": true,
-                "action": [
-                  "rightTrigger"
-                ],
+                "action": "rightTrigger",
                 "styles": {
                   "default": {
-                    "faceImage": {
-                      "type": "icon",
-                      "value": "rightTrigger"
+                    "knob": {
+                      "faceImage": {
+                        "type": "icon",
+                        "value": "rightTrigger"
+                      },
+                      "background": {
+                        "type": "color",
+                        "value": "#ffffff",
+                        "opacity": 0.1
+                      },
+                      "stroke": {
+                        "opacity": 0.1
+                      }
                     }
                   }
                 }
               }
             ],
             [
-              null,
+              {
+                "type": "touchpad",
+                "axis": {
+                  "input": "axisXY",
+                  "output": "rightJoystick",
+                  "sensitivity": 5,
+                  "deadzone": {
+                    "threshold": 0,
+                    "radial": true
+                  }
+                },
+                "renderAsButton": true,
+                "action": [
+                  "gamepadA"
+                ],
+                "styles": {
+                  "default": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "sprint"
+                    }
+                  }
+                }
+              },
               {
                 "type": "button",
-                "action": "leftThumb"
+                "action": [
+                  "leftThumb",
+                  "rightThumb"
+                ],
+                "styles": {
+                  "default": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "stopwatch"
+                    }
+                  }
+                }
               },
-              null
+              {
+                "type": "button",
+                "action": "gamepadB",
+                "styles": {
+                  "default": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "lightPunch"
+                    }
+                  }
+                }
+              }
             ],
-            {
-              "type": "button",
-              "action": "gamepadA",
-              "styles": {
-                "default": {
-                  "faceImage": {
-                    "type": "icon",
-                    "value": "sprint"
-                  }
-                }
-              }
-            },
-            {
-              "type": "button",
-              "action": "gamepadB",
-              "styles": {
-                "default": {
-                  "faceImage": {
-                    "type": "icon",
-                    "value": "lightPunch"
-                  }
-                }
-              }
-            },
             {
               "type": "button",
               "action": "gamepadX",
@@ -182,6 +240,8 @@
                 }
               }
             },
+            null,
+            null,
             {
               "type": "button",
               "action": "gamepadY",
@@ -210,7 +270,299 @@
                 "default": {
                   "faceImage": {
                     "type": "icon",
-                    "value": "switchCamera"
+                    "value": "map"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "classic": {
+      "name": "Classic",
+      "author": "Kode-Z",
+      "content": {
+        "left": {
+          "inner": [
+            {
+              "type": "joystick",
+              "axis": {
+                "input": "axisXY",
+                "output": "leftJoystick"
+              }
+            }
+          ],
+          "outer": [
+            {
+              "type": "button",
+              "action": "leftThumb"
+            },
+            null,
+            null,
+            null,
+            [
+              {
+                "type": "directionalPad"
+              }
+            ],
+            {
+              "type": "joystick",
+              "axis": {
+                "input": "axisXY",
+                "output": "leftJoystick",
+                "deadzone": {
+                  "threshold": 0,
+                  "radial": true
+                }
+              },
+              "action": "leftTrigger",
+              "styles": {
+                "default": {
+                  "knob": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "leftTrigger"
+                    },
+                    "background": {
+                      "type": "color",
+                      "value": "#ffffff",
+                      "opacity": 0.1
+                    },
+                    "stroke": {
+                      "opacity": 0.1
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "joystick",
+              "axis": {
+                "input": "axisXY",
+                "output": "rightJoystick",
+                "deadzone": {
+                  "threshold": 0,
+                  "radial": true
+                }
+              },
+              "action": "leftBumper",
+              "styles": {
+                "default": {
+                  "knob": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "leftBumper"
+                    },
+                    "background": {
+                      "type": "color",
+                      "value": "#ffffff",
+                      "opacity": 0.1
+                    },
+                    "stroke": {
+                      "opacity": 0.1
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "right": {
+          "inner": [
+            {
+              "type": "joystick",
+              "axis": {
+                "input": "axisXY",
+                "output": "rightJoystick"
+              }
+            }
+          ],
+          "outer": [
+            [
+              {
+                "type": "joystick",
+                "axis": {
+                  "input": "axisXY",
+                  "output": "rightJoystick",
+                  "deadzone": {
+                    "threshold": 0,
+                    "radial": true
+                  }
+                },
+                "action": "rightBumper",
+                "styles": {
+                  "default": {
+                    "knob": {
+                      "faceImage": {
+                        "type": "icon",
+                        "value": "rightBumper"
+                      },
+                      "background": {
+                        "type": "color",
+                        "value": "#ffffff",
+                        "opacity": 0.1
+                      },
+                      "stroke": {
+                        "opacity": 0.1
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "button",
+                "action": "rightThumb",
+                "styles": {
+                  "default": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "lookBehind2"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "joystick",
+                "axis": {
+                  "input": "axisXY",
+                  "output": "rightJoystick",
+                  "deadzone": {
+                    "threshold": 0,
+                    "radial": true
+                  }
+                },
+                "action": "rightTrigger",
+                "styles": {
+                  "default": {
+                    "knob": {
+                      "faceImage": {
+                        "type": "icon",
+                        "value": "rightTrigger"
+                      },
+                      "background": {
+                        "type": "color",
+                        "value": "#ffffff",
+                        "opacity": 0.1
+                      },
+                      "stroke": {
+                        "opacity": 0.1
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            [
+              {
+                "type": "button",
+                "action": "gamepadA",
+                "styles": {
+                  "default": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "jump"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "button",
+                "action": [
+                  "leftThumb",
+                  "rightThumb"
+                ],
+                "styles": {
+                  "default": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "stopwatch"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "button",
+                "action": "gamepadB",
+                "styles": {
+                  "default": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "crouch"
+                    }
+                  }
+                }
+              }
+            ],
+            [
+              {
+                "type": "touchpad",
+                "axis": {
+                  "input": "axisXY",
+                  "output": "rightJoystick",
+                  "sensitivity": 5,
+                  "deadzone": {
+                    "threshold": 0,
+                    "radial": true
+                  }
+                },
+                "renderAsButton": true,
+                "action": [
+                  "gamepadX"
+                ],
+                "styles": {
+                  "default": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "lightPunch"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "button",
+                "action": "leftThumb",
+                "styles": {
+                  "default": {
+                    "faceImage": {
+                      "type": "icon",
+                      "value": "sprint"
+                    }
+                  }
+                }
+              },
+              null
+            ],
+            null,
+            {
+              "type": "button",
+              "action": "gamepadY",
+              "styles": {
+                "default": {
+                  "faceImage": {
+                    "type": "icon",
+                    "value": "enterCar"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "upper": {
+          "right": [
+            {
+              "type": "button",
+              "action": "menu"
+            },
+            null,
+            {
+              "type": "button",
+              "action": "view",
+              "styles": {
+                "default": {
+                  "faceImage": {
+                    "type": "icon",
+                    "value": "map"
                   }
                 }
               }
