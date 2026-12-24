@@ -34,15 +34,7 @@
             null,
             {
               "type": "button",
-              "action": "leftBumper",
-              "styles": {
-                "default": {
-                  "faceImage": {
-                    "type": "icon",
-                    "value": "communication"
-                  }
-                }
-              }
+              "action": "leftBumper"
             }
           ]
         },
@@ -72,75 +64,27 @@
           "outer": [
             {
               "type": "button",
-              "action": "rightBumper",
-              "styles": {
-                "default": {
-                  "faceImage": {
-                    "type": "icon",
-                    "value": "switch"
-                  }
-                }
-              }
+              "action": "rightBumper"
             },
             {
               "type": "button",
-              "action": "gamepadX",
-              "styles": {
-                "default": {
-                  "faceImage": {
-                    "type": "icon",
-                    "value": "reload"
-                  }
-                }
-              }
+              "action": "gamepadX"
             },
             {
               "type": "button",
-              "action": "gamepadA",
-              "styles": {
-                "default": {
-                  "faceImage": {
-                    "type": "icon",
-                    "value": "jump"
-                  }
-                }
-              }
+              "action": "gamepadA"
             },
             {
               "type": "button",
-              "action": "rightThumb",
-              "styles": {
-                "default": {
-                  "faceImage": {
-                    "type": "icon",
-                    "value": "melee"
-                  }
-                }
-              }
+              "action": "rightThumb"
             },
             {
               "type": "button",
-              "action": "gamepadB",
-              "styles": {
-                "default": {
-                  "faceImage": {
-                    "type": "icon",
-                    "value": "crouch"
-                  }
-                }
-              }
+              "action": "gamepadB"
             },
             {
               "type": "button",
-              "action": "gamepadY",
-              "styles": {
-                "default": {
-                  "faceImage": {
-                    "type": "icon",
-                    "value": "interact"
-                  }
-                }
-              }
+              "action": "gamepadY"
             }
           ]
         },
