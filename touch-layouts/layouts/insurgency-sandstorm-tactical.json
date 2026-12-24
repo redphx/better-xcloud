@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "layouts": {
+    "insurgency-sandstorm-tactical": {
+      "name": "Insurgency Sandstorm Tactical",
+      "author": "rickeyftw",
+      "content": {
+        "left": {
+          "inner": [
+            {
+              "type": "joystick",
+              "expand": false,
+              "axis": {
+                "input": "axisXY",
+                "output": "leftJoystick",
+                "deadzone": {
+                  "threshold": 0.08,
+                  "radial": true
+                }
+              }
+            }
+          ],
+          "outer": [
+            null,
+            null,
+            [
+              {
+                "type": "directionalPad"
+              }
+            ],
+            {
+              "type": "button",
+              "action": "leftThumb",
+              "label": "SPRINT"
+            },
+            null,
+            {
+              "type": "button",
+              "action": "leftBumper",
+              "label": "COMMS"
+            }
+          ]
+        },
+        "right": {
+          "inner": [
+            {
+              "type": "button",
+              "action": "leftTrigger",
+              "pullAction": "rightTrigger",
+              "label": "AIM / FIRE"
+            }
+          ],
+          "outer": [
+            {
+              "type": "button",
+              "action": "rightBumper",
+              "label": "WEAPON"
+            },
+            {
+              "type": "button",
+              "action": "gamepadX",
+              "label": "RELOAD"
+            },
+            {
+              "type": "button",
+              "action": "gamepadA",
+              "label": "VAULT"
+            },
+            {
+              "type": "button",
+              "action": "rightThumb",
+              "label": "MELEE"
+            },
+            {
+              "type": "button",
+              "action": "gamepadB",
+              "label": "CROUCH"
+            }
+          ]
+        },
+        "upper": {
+          "right": [
+            {
+              "type": "button",
+              "action": "menu"
+            },
+            {
+              "type": "button",
+              "action": "view"
+            }
+          ]
+        },
+        "sensors": [
+          {
+            "type": "gyroscope",
+            "axis": {
+              "input": "axisXY",
+              "output": "rightJoystick",
+              "sensitivity": 0.3
+            }
+          }
+        ]
+      }
+    }
+  }
+}
