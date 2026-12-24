@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "layouts": {
+    "insurgency-sandstorm-tactical": {
+      "name": "Insurgency Sandstorm Tactical",
+      "author": "rickeyftw",
+      "content": {
+        "left": {
+          "inner": [
+            {
+              "type": "joystick",
+              "expand": false,
+              "axis": {
+                "input": "axisXY",
+                "output": "leftJoystick",
+                "deadzone": {
+                  "threshold": 0.08,
+                  "radial": true
+                }
+              },
+              "action": "leftThumb",
+              "actionThreshold": 2.5
+            }
+          ],
+          "outer": [
+            null,
+            null,
+            [
+              {
+                "type": "directionalPad"
+              }
+            ],
+            null,
+            null,
+            {
+              "type": "button",
+              "action": "leftBumper"
+            }
+          ]
+        },
+        "right": {
+          "inner": [
+            {
+              "type": "button",
+              "action": "leftTrigger",
+              "pullAction": "rightTrigger",
+              "label": "AIM / FIRE",
+              "styles": {
+                "default": {
+                  "faceImage": {
+                    "type": "icon",
+                    "value": "aim"
+                  }
+                },
+                "pulled": {
+                  "faceImage": {
+                    "type": "icon",
+                    "value": "fire"
+                  }
+                }
+              }
+            }
+          ],
+          "outer": [
+            {
+              "type": "button",
+              "action": "rightBumper"
+            },
+            {
+              "type": "button",
+              "action": "gamepadX"
+            },
+            {
+              "type": "button",
+              "action": "gamepadA"
+            },
+            {
+              "type": "button",
+              "action": "rightThumb"
+            },
+            {
+              "type": "button",
+              "action": "gamepadB"
+            },
+            {
+              "type": "button",
+              "action": "gamepadY"
+            }
+          ]
+        },
+        "upper": {
+          "right": [
+            {
+              "type": "button",
+              "action": "menu"
+            },
+            {
+              "type": "button",
+              "action": "view"
+            }
+          ]
+        },
+        "sensors": [
+          {
+            "type": "gyroscope",
+            "axis": {
+              "input": "axisXY",
+              "output": "rightJoystick",
+              "sensitivity": 0.3
+            }
+          }
+        ]
+      }
+    }
+  }
+}

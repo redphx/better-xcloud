@@ -1,0 +1,7 @@
+{
+  "name": "Insurgency: Sandstorm",
+  "default_layout": "insurgency-sandstorm-tactical",
+  "layouts": [
+    "insurgency-sandstorm-tactical"
+  ]
+}
