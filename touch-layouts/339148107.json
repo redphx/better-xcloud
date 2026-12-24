@@ -1,0 +1,7 @@
+{
+  "name": "Insurgency: Sandstorm",
+  "default_layout": "custom",
+  "layouts": [
+    "insurgency-sandstorm-tactical-gyro"
+  ]
+}
